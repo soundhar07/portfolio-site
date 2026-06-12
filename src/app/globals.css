@@ -5,27 +5,29 @@
 
 /* ── Design tokens ─────────────────────────────────────────────────────── */
 :root {
-  --bg:           #F5F5FF;
+  --bg:           #F8F9FC;
   --bg-surface:   #FFFFFF;
-  --bg-elevated:  #EEEEF8;
-  --border:       #DDDDF0;
-  --border-muted: #C8C8E8;
-  --text:         #090914;
-  --text-muted:   #4A4A6E;
-  --text-faint:   #8080AA;
-  --highlight:    #059669;
+  --bg-elevated:  #EFF1F8;
+  --border:       #DDE0EB;
+  --border-muted: #C5C9D8;
+  --text:         #0C0C18;
+  --text-muted:   #555570;
+  --text-faint:   #A0A0B8;
+  --highlight:    #0284C7;
+  --text-display: #0A0A14;
 }
 
 .dark {
-  --bg:           #04040C;
-  --bg-surface:   #08081A;
-  --bg-elevated:  #0D0D22;
-  --border:       #16162E;
-  --border-muted: #22223A;
-  --text:         #EEEEFF;
-  --text-muted:   #7878A8;
-  --text-faint:   #44446A;
-  --highlight:    #10B981;
+  --bg:           #09090D;
+  --bg-surface:   #0F0F16;
+  --bg-elevated:  #161620;
+  --border:       #1E1E2E;
+  --border-muted: #2C2C3E;
+  --text:         #F4F4FF;
+  --text-muted:   #8A8A9E;
+  --text-faint:   #3C3C52;
+  --highlight:    #38BDF8;
+  --text-display: #FFFFFF;
 }
 
 @theme inline {
@@ -56,13 +58,19 @@ body {
 
 /* ── Gradients ─────────────────────────────────────────────────────────── */
 .gradient-primary {
-  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #0EA5E9 100%);
+  background: linear-gradient(135deg, #0369A1 0%, #38BDF8 100%);
 }
 .gradient-primary-hover {
-  background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #38BDF8 100%);
+  background: linear-gradient(135deg, #0EA5E9 0%, #7DD3FC 100%);
 }
 .gradient-text {
-  background: linear-gradient(135deg, #A78BFA 0%, #818CF8 50%, #38BDF8 100%);
+  background: linear-gradient(135deg, #38BDF8 0%, #BAE6FD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gradient-text-primary {
+  background: linear-gradient(135deg, #38BDF8 0%, #BAE6FD 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -75,60 +83,70 @@ body {
 .hero-bg {
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(124,58,237,0.18) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 40% at 80% 30%, rgba(14,165,233,0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 50% at 60% 80%, rgba(79,70,229,0.10) 0%, transparent 55%);
+    radial-gradient(ellipse 55% 65% at 0% 95%, rgba(56,189,248,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 40% at 95% 8%, rgba(14,165,233,0.04) 0%, transparent 60%);
 }
 
-/* dot-grid pattern (light: subtle, dark: darker dots) */
+/* graph-node dot pattern, masked to left-center where the content lives */
 .hero-bg::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(120,80,255,0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
   pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(56,189,248,0.18) 1.2px, transparent 0);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 20% 45%, black 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse 85% 80% at 20% 45%, black 20%, transparent 70%);
+}
+
+/* light mode: subtler dots */
+.hero-bg::before {
+  background-image: radial-gradient(circle at 1px 1px, rgba(2,132,199,0.08) 1.2px, transparent 0);
+}
+.dark .hero-bg::before {
+  background-image: radial-gradient(circle at 1px 1px, rgba(56,189,248,0.14) 1.2px, transparent 0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-bg {
-    animation: orb-drift 18s ease-in-out infinite alternate;
+    animation: ambient-shift 20s ease-in-out infinite alternate;
   }
 }
 
-@keyframes orb-drift {
+@keyframes ambient-shift {
   0%   { background-position: 0% 0%; }
-  100% { background-position: 2% 3%; }
+  100% { background-position: 1% 2%; }
+}
+
+/* ── Hero glow ─────────────────────────────────────────────────────────── */
+.hero-glow {
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(56,189,248,0.08) 0%, transparent 70%);
 }
 
 /* ── Glass card ────────────────────────────────────────────────────────── */
 .glass-card {
-  background: rgba(8, 8, 26, 0.6);
+  background: rgba(15, 15, 22, 0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(80, 80, 180, 0.18);
-}
-.dark .glass-card {
-  background: rgba(8, 8, 26, 0.6);
-  border-color: rgba(80, 80, 180, 0.18);
+  border: 1px solid rgba(56,189,248,0.08);
 }
 
-/* ── Gradient border on cards ──────────────────────────────────────────── */
+/* ── Gradient border glow on cards ────────────────────────────────────── */
 .card-glow:hover {
   box-shadow:
-    0 0 0 1px rgba(124,58,237,0.35),
-    0 8px 40px rgba(124,58,237,0.12),
-    0 2px 8px rgba(0,0,0,0.4);
+    0 0 0 1px rgba(56,189,248,0.18),
+    0 8px 40px rgba(56,189,248,0.06),
+    0 2px 8px rgba(0,0,0,0.5);
 }
 
-/* ── Section divider ───────────────────────────────────────────────────── */
+/* ── Section alt background ────────────────────────────────────────────── */
 .section-alt {
   background-color: var(--bg-surface);
 }
 
 /* ── Focus ─────────────────────────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #7C3AED;
+  outline: 2px solid #38BDF8;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -137,4 +155,4 @@ body {
 .dark ::-webkit-scrollbar { width: 6px; height: 6px; }
 .dark ::-webkit-scrollbar-track { background: var(--bg); }
 .dark ::-webkit-scrollbar-thumb { background: var(--border-muted); border-radius: 3px; }
-.dark ::-webkit-scrollbar-thumb:hover { background: #7C3AED; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }

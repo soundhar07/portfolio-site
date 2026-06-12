@@ -95,12 +95,12 @@ export default function Typewriter({
 
   return (
     <span className={cn("inline-flex items-baseline gap-[2px]", className)} aria-live="polite" aria-atomic="true">
-      {prefix && <span className="text-violet-500 select-none">{prefix}</span>}
+      {prefix && <span className="text-sky-400 select-none">{prefix}</span>}
       <span>{displayed}</span>
       <span
         className={cn(
           "inline-block w-[2px] h-[1.1em] rounded-[1px] translate-y-[1px] transition-opacity duration-75",
-          "bg-violet-400",
+          "bg-sky-400",
           showCursor ? "opacity-100" : "opacity-0",
           cursorClassName
         )}

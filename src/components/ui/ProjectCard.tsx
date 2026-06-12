@@ -24,10 +24,10 @@ export default function ProjectCard({ project }: { project: Project }) {
   }[project.gradient] ?? "gradient-primary";
 
   const glowColor = {
-    shopzy: "hover:shadow-emerald-900/25",
-    seek:   "hover:shadow-pink-900/25",
-    aws:    "hover:shadow-amber-900/25",
-  }[project.gradient] ?? "hover:shadow-violet-900/25";
+    shopzy: "hover:shadow-emerald-900/20",
+    seek:   "hover:shadow-pink-900/20",
+    aws:    "hover:shadow-amber-900/20",
+  }[project.gradient] ?? "hover:shadow-sky-900/20";
 
   return (
     <article
@@ -45,9 +45,9 @@ export default function ProjectCard({ project }: { project: Project }) {
       {/* Gradient accent top bar */}
       <div className={cn("h-[3px] w-full shrink-0", accentClass)} aria-hidden="true" />
 
-      {/* Subtle top-corner glow matching accent */}
+      {/* Subtle corner wash matching accent */}
       <div
-        className={cn("absolute top-0 right-0 w-40 h-40 opacity-[0.07] pointer-events-none rounded-bl-[100%]", accentClass)}
+        className={cn("absolute top-0 right-0 w-40 h-40 opacity-[0.06] pointer-events-none rounded-bl-[100%]", accentClass)}
         aria-hidden="true"
       />
 
@@ -69,7 +69,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Problem statement */}
-        <p className="text-sm italic text-[var(--text-muted)] leading-relaxed border-l-2 border-[var(--border-muted)] pl-3">
+        <p className="text-sm italic text-[var(--text-muted)] leading-relaxed border-l-2 border-sky-500/30 pl-3">
           {project.problem}
         </p>
 
@@ -77,7 +77,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <ul className="space-y-2.5 flex-1" role="list">
           {project.bullets.map((bullet, i) => (
             <li key={i} className="flex gap-2.5 text-sm text-[var(--text-muted)] leading-relaxed">
-              <span className="mt-[7px] shrink-0 w-1 h-1 rounded-full bg-violet-500/70" aria-hidden="true" />
+              <span className="mt-[7px] shrink-0 w-1 h-1 rounded-full bg-sky-400/60" aria-hidden="true" />
               <span>{bullet}</span>
             </li>
           ))}
@@ -88,7 +88,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           {project.metrics.map(m => (
             <span
               key={m}
-              className="text-[11px] font-bold text-[var(--highlight)] bg-emerald-500/8 border border-emerald-500/20 px-2 py-0.5 rounded-full"
+              className="text-[11px] font-bold text-sky-400 bg-sky-500/8 border border-sky-500/20 px-2 py-0.5 rounded-full"
             >
               {m}
             </span>
@@ -109,7 +109,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${project.title} source code on GitHub`}
-            className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-faint)] hover:text-violet-400 transition-colors mt-auto pt-1 group/link"
+            className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-faint)] hover:text-sky-400 transition-colors mt-auto pt-1 group/link"
           >
             <GithubIcon size={13} />
             View on GitHub

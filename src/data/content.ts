@@ -3,16 +3,16 @@ export const personal = {
   firstName: "Soundhar",
   lastName: "Krishnamoorthy",
   email: "soundharkrishnamoorthy@gmail.com",
-  phone: "+61 420 246 400",
   github: "https://github.com/soundhar07",
   linkedin: "https://www.linkedin.com/in/soundhar-krishnamoorthy-090674198",
   resumePdf: "/resume.pdf",
-  headline: "AI Engineer & Software Engineer",
-  workRights: "Graduate Visa (485) · Valid to Apr 2029",
+  headline: "Building production AI systems — agentic workflows, RAG pipelines, and MCP servers",
+  workRights: " Available immediately",
   taglines: [
-    "Building Agentic AI Workflows",
-    "Full-Stack · Spring Boot & Vue.js",
-    "AWS Certified AI Practitioner",
+    "Multi-agent orchestration with LangGraph",
+    "Production RAG with real-time citations",
+    "FastMCP server design and tool routing",
+    "2.5 yrs enterprise SWE → Agentic AI specialist",
   ],
 };
 
@@ -51,7 +51,7 @@ export const projects = [
       "Implemented a three-tier long-term memory system (user profile, shopping list, instructions) using LangGraph InMemoryStore and Trustcall, persisting preferences across sessions.",
       "Built a custom MCP server using FastMCP exposing live supermarket price search, with a two-mode strategy (broad/brand-specific) and automatic fallback — agent autonomously routes tool calls through 5 specialised nodes.",
     ],
-    metrics: ["5 retailers", "3-tier memory", "LangSmith traced"],
+    metrics: ["User profiling", "Persistent memory", "LangSmith traced"],
     stack: ["LangGraph", "LangChain", "MCP", "Google Gemini", "FastMCP", "Pydantic", "LangSmith"],
     github: "https://github.com/soundhar07/shopzy-ai-agent",
   },
@@ -103,10 +103,13 @@ export const projects = [
 
 export const experience = [
   {
-    title: "Senior Software Engineer",
-    company: "LTIMindtree (LTM)",
+    company: "LTIMindtree (formerly L&T Infotech)",
     location: "Chennai, India · Hybrid",
     period: "July 2021 – Dec 2023",
+    roles: [
+      { title: "Senior Software Engineer", period: "Oct 2021 – Dec 2023" },
+      { title: "Graduate Engineer Trainee", period: "July 2021 – Oct 2021" },
+    ],
     bullets: [
       { text: "Engineered a full-stack AIOps assessment platform using Java, Spring Boot, and Vue.js (Quasar), reducing consulting turnaround time by", metric: "70%", rest: " while managing end-to-end Agile feature delivery via Azure DevOps." },
       { text: "Architected scalable RESTful APIs and normalised database schemas following SOLID principles, implementing strategic SQL indexing to achieve", metric: "sub-200ms", rest: " response latency under high-concurrency workloads." },
@@ -119,36 +122,21 @@ export const experience = [
   },
 ];
 
-export const skills = [
+export const skillTiers = [
   {
-    category: "Agentic AI & ML",
-    icon: "Bot",
-    items: ["LangChain", "LangGraph", "Strands", "AWS Agentcore", "MCP", "RAG", "Vector Databases", "Prompt Engineering", "Scikit-learn", "PyTorch"],
+    tier: "Expert",
+    subtitle: "Production & multi-year experience",
+    items: ["Python", "Java", "Spring Boot", "FastAPI", "PostgreSQL", "Docker", "Git","React", "Vue.js"],
   },
   {
-    category: "Languages",
-    icon: "Code2",
-    items: ["Python", "SQL", "Java", "TypeScript"],
+    tier: "Proficient",
+    subtitle: "Applied across multiple projects",
+    items: ["AWS Bedrock", "Lambda", "DynamoDB", "S3", "EventBridge", "Pydantic", "LangGraph", "LangChain", "MCP", "RAG pipelines", "Prompt Engineering", "Vector Databases",  "CI/CD", "Azure DevOps"],
   },
   {
-    category: "Backend & APIs",
-    icon: "Server",
-    items: ["FastAPI", "Flask", "Pydantic", "Spring Boot", "Hibernate/JPA", "REST APIs"],
-  },
-  {
-    category: "Frontend",
-    icon: "Monitor",
-    items: ["React", "Vue.js", "Angular"],
-  },
-  {
-    category: "Cloud & DevOps",
-    icon: "Cloud",
-    items: ["AWS Bedrock", "Lambda", "S3", "DynamoDB", "EventBridge", "Docker", "Git", "CI/CD"],
-  },
-  {
-    category: "Data & Analytics",
-    icon: "BarChart2",
-    items: ["PowerBI", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter Notebooks"],
+    tier: "Familiar",
+    subtitle: "Research & academic exposure",
+    items: ["PyTorch", "Scikit-learn", "HuggingFace", "QLoRA", "Strands", "AWS Agentcore", "TypeScript", "Pandas", "NumPy", "Matplotlib", "Jupyter Notebooks", "PowerBI"],
   },
 ];
 

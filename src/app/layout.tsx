@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "Spring Boot",
     "Sydney",
     "Australia",
-    "Graduate 485 Visa",
+    // "Graduate 485 Visa",
   ],
   authors: [{ name: "Soundhar Krishnamoorthy", url: siteUrl }],
   creator: "Soundhar Krishnamoorthy",

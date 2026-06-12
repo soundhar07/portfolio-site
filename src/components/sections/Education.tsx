@@ -13,8 +13,8 @@ export default function Education() {
     >
       <div className="max-w-6xl mx-auto">
         <AnimatedSection>
-          <p className="text-xs font-mono text-violet-500 mb-3 tracking-widest uppercase">
-            // EDUCATION
+          <p className="text-xs font-mono text-sky-400 mb-3 tracking-widest uppercase">
+            Education
           </p>
           <WordReveal
             id="education-heading"
@@ -33,7 +33,7 @@ export default function Education() {
                 aria-labelledby={`edu-${i}-degree`}
               >
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="mt-0.5 p-2 rounded-lg bg-violet-600/10 text-violet-400 shrink-0">
+                  <span className="mt-0.5 p-2 rounded-lg bg-sky-500/10 text-sky-400 shrink-0">
                     <GraduationCap size={20} aria-hidden="true" />
                   </span>
                   <div>
@@ -43,7 +43,7 @@ export default function Education() {
                     >
                       {edu.degree}
                     </h3>
-                    <p className="text-sm font-medium text-violet-400 mt-1">
+                    <p className="text-sm font-medium text-sky-400 mt-1">
                       {edu.institution}
                     </p>
                   </div>
@@ -56,7 +56,7 @@ export default function Education() {
 
                 {edu.grade && (
                   <div className="mb-4">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
                       {edu.grade}
                     </span>
                   </div>

@@ -1,4 +1,5 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import WordReveal from "@/components/ui/WordReveal";
 import { about } from "@/data/content";
 
 export default function About() {
@@ -10,15 +11,16 @@ export default function About() {
     >
       <div className="max-w-6xl mx-auto">
         <AnimatedSection>
-          <p className="text-xs font-mono text-violet-500 mb-2 tracking-[0.2em] uppercase">
-            // about me
+          <p className="text-xs font-mono text-sky-400 mb-2 tracking-[0.2em] uppercase">
+            About
           </p>
-          <h2
+          <WordReveal
             id="about-heading"
             className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-12 tracking-tight"
+            delay={0.05}
           >
             Who I am
-          </h2>
+          </WordReveal>
         </AnimatedSection>
 
         <div className="grid md:grid-cols-5 gap-12 lg:gap-20 items-start">
@@ -35,8 +37,7 @@ export default function About() {
           <div className="md:col-span-2 space-y-5">
             {about.recommendations.map((rec, i) => (
               <AnimatedSection key={i} delay={0.18 + i * 0.1}>
-                <blockquote className="relative rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
-                  {/* Big quote mark */}
+                <blockquote className="relative rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 border-l-2 border-l-sky-500/40">
                   <span
                     className="absolute -top-3 left-4 text-5xl gradient-text leading-none select-none font-serif"
                     aria-hidden="true"

@@ -6,12 +6,11 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 import { personal } from "@/data/content";
 
 const navLinks = [
-  { label: "About",      href: "#about"       },
-  { label: "Projects",   href: "#projects"    },
-  { label: "Experience", href: "#experience"  },
-  { label: "Skills",     href: "#skills"      },
-  { label: "Education",  href: "#education"   },
-  { label: "Contact",    href: "#contact"     },
+  { label: "About",      href: "#about"      },
+  { label: "Projects",   href: "#projects"   },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills",     href: "#skills"     },
+  { label: "Contact",    href: "#contact"    },
 ];
 
 export default function Navbar() {
@@ -25,7 +24,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Scroll-spy */
   useEffect(() => {
     const ids = navLinks.map(l => l.href.slice(1));
     const observer = new IntersectionObserver(
@@ -43,7 +41,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "dark:bg-[#04040C]/80 bg-white/80 backdrop-blur-xl border-b border-[var(--border)] shadow-sm shadow-black/10"
+          ? "dark:bg-[#09090D]/85 bg-white/85 backdrop-blur-xl border-b border-[var(--border)] shadow-sm shadow-black/10"
           : "bg-transparent"
       }`}
     >
@@ -57,33 +55,36 @@ export default function Navbar() {
           aria-label="Soundhar Krishnamoorthy — back to top"
           className="flex items-center gap-2.5 group"
         >
-          <span className="w-8 h-8 rounded-xl gradient-primary flex items-center justify-center text-white text-xs font-bold shadow-md shadow-violet-900/40 group-hover:shadow-violet-700/60 transition-shadow">
+          <span className="w-8 h-8 rounded-xl gradient-primary flex items-center justify-center text-white text-xs font-bold shadow-md shadow-sky-900/30 group-hover:shadow-sky-600/50 transition-shadow">
             SK
           </span>
-          <span className="hidden sm:block text-sm font-semibold text-[var(--text)] group-hover:text-violet-400 transition-colors">
+          <span className="hidden sm:block text-sm font-semibold text-[var(--text)] group-hover:text-sky-400 transition-colors">
             Soundhar
           </span>
         </a>
 
         {/* Desktop nav */}
         <ul className="hidden md:flex items-center gap-0.5" role="list">
-          {navLinks.map(link => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className={`relative px-3.5 py-1.5 text-sm rounded-lg transition-all duration-150 ${
-                  active === link.href.slice(1)
-                    ? "text-[var(--text)] bg-[var(--bg-elevated)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-elevated)]"
-                }`}
-              >
-                {active === link.href.slice(1) && (
-                  <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-violet-500" aria-hidden="true" />
-                )}
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map(link => {
+            const isActive = active === link.href.slice(1);
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`relative px-3.5 py-1.5 text-sm rounded-lg transition-all duration-150 ${
+                    isActive
+                      ? "text-[var(--text)] bg-[var(--bg-elevated)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-elevated)]"
+                  }`}
+                >
+                  {isActive && (
+                    <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-sky-400" aria-hidden="true" />
+                  )}
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Controls */}
@@ -93,7 +94,7 @@ export default function Navbar() {
             href={personal.resumePdf}
             download
             aria-label="Download Soundhar's résumé PDF"
-            className="hidden md:flex items-center gap-1.5 px-4 py-1.5 text-sm font-semibold gradient-primary text-white rounded-full hover:opacity-90 hover:scale-[1.02] transition-all shadow-md shadow-violet-900/30"
+            className="hidden md:flex items-center gap-1.5 px-4 py-1.5 text-sm font-semibold gradient-primary text-white rounded-full hover:opacity-90 hover:scale-[1.02] transition-all shadow-md shadow-sky-900/25"
           >
             <Download size={13} />
             Résumé
@@ -111,7 +112,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden dark:bg-[#04040C]/95 bg-white/95 backdrop-blur-xl border-b border-[var(--border)] px-4 py-3">
+        <div className="md:hidden dark:bg-[#09090D]/95 bg-white/95 backdrop-blur-xl border-b border-[var(--border)] px-4 py-3">
           <ul className="flex flex-col gap-0.5" role="list">
             {navLinks.map(link => (
               <li key={link.href}>
