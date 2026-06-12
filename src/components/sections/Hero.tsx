@@ -1,25 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useReducedMotion, motion } from "framer-motion";
 import { Download, Mail, ChevronDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
+import Typewriter from "@/components/ui/Typewriter";
 import { personal } from "@/data/content";
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
-  const [taglineIndex, setTaglineIndex] = useState(0);
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const id = setInterval(() => {
-      setVisible(false);
-      setTimeout(() => { setTaglineIndex(i => (i + 1) % personal.taglines.length); setVisible(true); }, 350);
-    }, 3200);
-    return () => clearInterval(id);
-  }, [reduceMotion]);
-
   const d = (i: number) => (reduceMotion ? 0 : i * 0.12);
 
   return (
@@ -89,25 +77,22 @@ export default function Hero() {
           {personal.headline}
         </motion.p>
 
-        {/* Tagline ticker */}
+        {/* Typewriter tagline */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: d(3) }}
-          className="h-7 flex items-center gap-2"
-          aria-live="polite"
-          aria-atomic="true"
+          className="h-8 flex items-center"
         >
-          <span className="text-violet-500" aria-hidden="true">›</span>
-          <motion.span
-            key={taglineIndex}
-            initial={reduceMotion ? {} : { opacity: 0, y: 6 }}
-            animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : -6 }}
-            transition={{ duration: 0.3 }}
+          <Typewriter
+            phrases={personal.taglines}
+            prefix="› "
+            typingSpeed={52}
+            deletingSpeed={26}
+            pauseAfterType={1900}
+            pauseAfterDelete={380}
             className="text-sm font-mono text-[var(--text-faint)] tracking-wide"
-          >
-            {personal.taglines[taglineIndex]}
-          </motion.span>
+          />
         </motion.div>
 
         {/* Divider line */}
