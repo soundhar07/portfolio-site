@@ -1,5 +1,6 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import Badge from "@/components/ui/Badge";
+import WordReveal from "@/components/ui/WordReveal";
 import { education } from "@/data/content";
 import { GraduationCap, Calendar } from "lucide-react";
 
@@ -15,12 +16,13 @@ export default function Education() {
           <p className="text-xs font-mono text-violet-500 mb-3 tracking-widest uppercase">
             // EDUCATION
           </p>
-          <h2
+          <WordReveal
             id="education-heading"
             className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-10"
+            delay={0.05}
           >
             Academic background
-          </h2>
+          </WordReveal>
         </AnimatedSection>
 
         <div className="grid md:grid-cols-2 gap-6">

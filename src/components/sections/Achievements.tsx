@@ -1,4 +1,5 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import WordReveal from "@/components/ui/WordReveal";
 import { achievements } from "@/data/content";
 import { Trophy, Star, Cloud } from "lucide-react";
 
@@ -24,9 +25,13 @@ export default function Achievements() {
       <div className="max-w-6xl mx-auto">
         <AnimatedSection>
           <p className="text-xs font-mono text-violet-500 mb-2 tracking-[0.2em] uppercase">// achievements</p>
-          <h2 id="achievements-heading" className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-12 tracking-tight">
-            Recognition &amp; certifications
-          </h2>
+          <WordReveal
+            id="achievements-heading"
+            className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-12 tracking-tight"
+            delay={0.05}
+          >
+            Recognition & certifications
+          </WordReveal>
         </AnimatedSection>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -1,4 +1,5 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import WordReveal from "@/components/ui/WordReveal";
 import { personal } from "@/data/content";
 import { Mail, Phone, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
@@ -20,11 +21,14 @@ export default function Contact() {
       <div className="max-w-2xl mx-auto text-center">
         <AnimatedSection>
           <p className="text-xs font-mono text-violet-500 mb-2 tracking-[0.2em] uppercase">// contact</p>
-          <h2 id="contact-heading" className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-4 tracking-tight">
-            Let&apos;s{" "}
-            <span className="gradient-text">build</span>{" "}
-            something.
-          </h2>
+          <WordReveal
+            id="contact-heading"
+            className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-4 tracking-tight"
+            highlight={{ "build": "gradient-text" }}
+            delay={0.05}
+          >
+            Let's build something.
+          </WordReveal>
           <p className="text-[var(--text-muted)] mb-10 text-[15px] leading-relaxed">
             Open to Software Engineer and AI Engineer roles in Australia.
             Reach out — I&apos;d love to connect.

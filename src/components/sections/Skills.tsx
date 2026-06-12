@@ -1,5 +1,6 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import Badge from "@/components/ui/Badge";
+import WordReveal from "@/components/ui/WordReveal";
 import { skills } from "@/data/content";
 import { Bot, Code2, Server, Monitor, Cloud, BarChart2 } from "lucide-react";
 
@@ -24,9 +25,13 @@ export default function Skills() {
       <div className="max-w-6xl mx-auto">
         <AnimatedSection>
           <p className="text-xs font-mono text-violet-500 mb-2 tracking-[0.2em] uppercase">// skills</p>
-          <h2 id="skills-heading" className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-12 tracking-tight">
+          <WordReveal
+            id="skills-heading"
+            className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-12 tracking-tight"
+            delay={0.05}
+          >
             What I work with
-          </h2>
+          </WordReveal>
         </AnimatedSection>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

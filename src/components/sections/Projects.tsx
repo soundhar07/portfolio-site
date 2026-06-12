@@ -1,5 +1,6 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import ProjectCard from "@/components/ui/ProjectCard";
+import WordReveal from "@/components/ui/WordReveal";
 import { projects } from "@/data/content";
 
 export default function Projects() {
@@ -14,12 +15,13 @@ export default function Projects() {
           <p className="text-xs font-mono text-violet-500 mb-3 tracking-widest uppercase">
             // PROJECTS
           </p>
-          <h2
+          <WordReveal
             id="projects-heading"
             className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-3"
+            delay={0.05}
           >
-            What I&apos;ve built
-          </h2>
+            What I've built
+          </WordReveal>
           <p className="text-[var(--text-muted)] mb-10 max-w-2xl">
             End-to-end agentic AI systems and ML research — from production agent architectures
             to fine-tuned open-source models.

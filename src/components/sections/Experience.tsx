@@ -1,5 +1,6 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import Badge from "@/components/ui/Badge";
+import WordReveal from "@/components/ui/WordReveal";
 import { experience } from "@/data/content";
 import { MapPin, Calendar } from "lucide-react";
 
@@ -13,9 +14,13 @@ export default function Experience() {
       <div className="max-w-6xl mx-auto">
         <AnimatedSection>
           <p className="text-xs font-mono text-violet-500 mb-2 tracking-[0.2em] uppercase">// experience</p>
-          <h2 id="experience-heading" className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-12 tracking-tight">
-            Where I&apos;ve worked
-          </h2>
+          <WordReveal
+            id="experience-heading"
+            className="text-3xl sm:text-4xl font-bold text-[var(--text)] mb-12 tracking-tight"
+            delay={0.05}
+          >
+            Where I've worked
+          </WordReveal>
         </AnimatedSection>
 
         <div className="relative">
