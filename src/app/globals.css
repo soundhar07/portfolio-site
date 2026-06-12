@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
+/* Class-based dark mode for manual toggle */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ─────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:          #F8F8FF;
+  --bg-surface:  #FFFFFF;
+  --bg-elevated: #F2F2FB;
+  --border:      #E0E0F0;
+  --border-muted:#CBCBE8;
+  --text:        #0A0A1A;
+  --text-muted:  #5A5A7A;
+  --text-faint:  #8A8AAA;
+  --highlight:   #059669;
+}
+
+.dark {
+  --bg:          #05050D;
+  --bg-surface:  #0C0C17;
+  --bg-elevated: #111120;
+  --border:      #1C1C30;
+  --border-muted:#25253A;
+  --text:        #F0F0FF;
+  --text-muted:  #8080A8;
+  --text-faint:  #50507A;
+  --highlight:   #10B981;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-bg:          var(--bg);
+  --color-bg-surface:  var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border:      var(--border);
+  --color-border-muted:var(--border-muted);
+  --color-tx:          var(--text);
+  --color-tx-muted:    var(--text-muted);
+  --color-tx-faint:    var(--text-faint);
+  --color-highlight:   var(--highlight);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ─────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans, Arial, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Gradient definitions ──────────────────────────────── */
+.gradient-primary {
+  background: linear-gradient(135deg, #7C3AED, #4F46E5, #0EA5E9);
+}
+.gradient-text-primary {
+  background: linear-gradient(135deg, #A78BFA, #818CF8, #38BDF8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gradient-shopzy {
+  background: linear-gradient(135deg, #10B981, #0EA5E9);
+}
+.gradient-seek {
+  background: linear-gradient(135deg, #EC4899, #8B5CF6);
+}
+.gradient-aws {
+  background: linear-gradient(135deg, #F59E0B, #EF4444);
+}
+
+/* Hero ambient glow — CSS-only, respects reduced-motion */
+.hero-glow {
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 40%, rgba(124,58,237,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 70% 60%, rgba(14,165,233,0.08) 0%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-glow {
+    animation: glow-shift 12s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow-shift {
+  0%   { background-position: 30% 40%, 70% 60%; }
+  100% { background-position: 35% 45%, 65% 55%; }
+}
+
+/* ── Focus styles ─────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #7C3AED;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
