@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Soundhar Krishnamoorthy — Portfolio Site
+
+Personal portfolio for **Soundhar Krishnamoorthy**, an AI Engineer and Software Engineer based in Australia. Built with Next.js 15 App Router, TypeScript strict, Tailwind CSS v4, and Framer Motion.
+
+Live URL: _pending Vercel deploy (requires owner approval — see [deploy gate](#deployment))_
+
+---
+
+## Stack
+
+| Layer | Choice |
+|-------|--------|
+| Framework | Next.js 15 (App Router, React 19, Turbopack) |
+| Language | TypeScript strict |
+| Styling | Tailwind CSS v4 (CSS-first, no `tailwind.config.ts`) |
+| Animation | Framer Motion v12 |
+| Icons | lucide-react 1.17.0 + custom `SocialIcons.tsx` |
+| Hosting | Vercel free tier |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+This project requires the **`portfolio` conda environment** for Node tooling:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+conda activate portfolio
+npm run dev        # dev server on :3000
+npm run build      # production build — must pass before any deploy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Or without activating: `conda run -n portfolio npm run dev`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+src/
+  app/
+    globals.css      # Tailwind v4 @theme tokens + dark mode variants
+    layout.tsx       # Root layout + FOUC-prevention script
+    page.tsx         # Single-page assembly (section order lives here)
+  components/
+    layout/          # Navbar
+    sections/        # Hero, About, Experience, Projects, Skills, Education, Achievements, Contact
+    ui/              # Badge, ProjectCard, SocialIcons, Typewriter, AnimatedSection
+  data/
+    content.ts       # Single source of truth for all copy — edit here, not in components
+  lib/
+    utils.ts
+public/
+  resume.pdf         # Authoritative resume — facts on site must match this PDF
+```
 
-To learn more about Next.js, take a look at the following resources:
+**Content changes**: edit `src/data/content.ts` only. Components are layout/animation, not content holders.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Design tokens**: defined in `src/app/globals.css` under `:root` / `.dark`. Use `var(--token-name)` in className strings.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Key Conventions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Dark mode**: class-based (`<html class="dark">`). Toggled by `ThemeToggle`. FOUC prevented by inline script in `layout.tsx`.
+- **Tailwind v4**: no `tailwind.config.ts`. All tokens in `globals.css` under `@theme inline`.
+- **Social icons**: `Github` / `Linkedin` removed from lucide-react 1.17.0 — import from `@/components/ui/SocialIcons` instead.
+- **Resume PDF** (`public/resume.pdf`) is the authoritative source of truth for dates, employers, and metrics. Do not invent facts.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See full AI coding guide in `CLAUDE.md`. Git and branch conventions in `.claude/commands/git-conventions.md`.
+
+---
+
+## Git & Branch Conventions
+
+Conventional Commits + Conventional Branch spec. Quick reference:
+
+```
+# Branches
+feat/section-name
+fix/issue-name
+chore/task-name
+
+# Commits
+feat(hero): add typewriter animation
+fix(navbar): correct scroll-spy offset
+style(tokens): adjust dark-mode surface color
+docs: update README
+```
+
+Full spec: `.claude/commands/git-conventions.md`
+
+---
+
+## Deployment
+
+**Never deploy to Vercel without explicit approval from Soundhar after reviewing the local build.**
+
+```bash
+npm run build   # must pass with zero errors
+# → share screenshot of localhost:3000 with owner
+# → owner approves → then deploy
+```

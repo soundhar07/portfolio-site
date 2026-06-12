@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code — local-only files (project-level commands in .claude/commands/ ARE committed)
+.claude/settings.local.json
+.claude/prompt.md
