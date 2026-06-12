@@ -2,7 +2,7 @@
 
 Personal portfolio for **Soundhar Krishnamoorthy**, an AI Engineer and Software Engineer based in Australia. Built with Next.js 15 App Router, TypeScript strict, Tailwind CSS v4, and Framer Motion.
 
-Live URL: _pending Vercel deploy (requires owner approval — see [deploy gate](#deployment))_
+Live URL: https://portfolio-site-eight-tawny-70.vercel.app
 
 ---
 
