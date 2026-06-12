@@ -3,10 +3,6 @@ import { GithubIcon } from "@/components/ui/SocialIcons";
 import Badge from "./Badge";
 import { cn } from "@/lib/utils";
 
-interface Bullet {
-  text: string;
-}
-
 interface Project {
   id: string;
   title: string;
@@ -21,58 +17,78 @@ interface Project {
 }
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const gradientClass = {
+  const accentClass = {
     shopzy: "gradient-shopzy",
-    seek: "gradient-seek",
-    aws: "gradient-aws",
+    seek:   "gradient-seek",
+    aws:    "gradient-aws",
   }[project.gradient] ?? "gradient-primary";
+
+  const glowColor = {
+    shopzy: "hover:shadow-emerald-900/25",
+    seek:   "hover:shadow-pink-900/25",
+    aws:    "hover:shadow-amber-900/25",
+  }[project.gradient] ?? "hover:shadow-violet-900/25";
 
   return (
     <article
-      className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-950/20 transition-all duration-300"
+      className={cn(
+        "group relative flex flex-col rounded-2xl overflow-hidden",
+        "bg-[var(--bg-surface)] border border-[var(--border)]",
+        "transition-all duration-300",
+        "hover:-translate-y-1.5 hover:border-[var(--border-muted)]",
+        "hover:shadow-2xl",
+        glowColor,
+        "card-glow"
+      )}
       aria-labelledby={`project-${project.id}-title`}
     >
-      {/* Gradient accent bar */}
-      <div className={cn("h-1.5 w-full", gradientClass)} aria-hidden="true" />
+      {/* Gradient accent top bar */}
+      <div className={cn("h-[3px] w-full shrink-0", accentClass)} aria-hidden="true" />
 
-      <div className="flex flex-col flex-1 p-6 gap-4">
+      {/* Subtle top-corner glow matching accent */}
+      <div
+        className={cn("absolute top-0 right-0 w-40 h-40 opacity-[0.07] pointer-events-none rounded-bl-[100%]", accentClass)}
+        aria-hidden="true"
+      />
+
+      <div className="relative flex flex-col flex-1 p-6 gap-4">
         {/* Header */}
-        <div className="flex items-start justify-between gap-2">
-          <div>
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
             <h3
               id={`project-${project.id}-title`}
-              className="text-lg font-bold text-[var(--text)] leading-tight"
+              className="text-base font-bold text-[var(--text)] leading-snug"
             >
               {project.title}
             </h3>
-            <p className="text-sm text-[var(--text-muted)] mt-0.5">{project.subtitle}</p>
+            <p className="text-xs text-[var(--text-faint)] mt-0.5 font-medium">{project.subtitle}</p>
           </div>
-          <Badge variant="gradient" className="shrink-0 text-[10px]">
+          <span className={cn("shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white", accentClass)}>
             {project.category}
-          </Badge>
+          </span>
         </div>
 
-        {/* Problem */}
-        <p className="text-sm italic text-[var(--text-muted)] leading-relaxed">
+        {/* Problem statement */}
+        <p className="text-sm italic text-[var(--text-muted)] leading-relaxed border-l-2 border-[var(--border-muted)] pl-3">
           {project.problem}
         </p>
 
         {/* Bullets */}
-        <ul className="space-y-2 flex-1" role="list">
+        <ul className="space-y-2.5 flex-1" role="list">
           {project.bullets.map((bullet, i) => (
-            <li key={i} className="flex gap-2 text-sm text-[var(--text-muted)]">
-              <span className="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-violet-500" aria-hidden="true" />
+            <li key={i} className="flex gap-2.5 text-sm text-[var(--text-muted)] leading-relaxed">
+              <span className="mt-[7px] shrink-0 w-1 h-1 rounded-full bg-violet-500/70" aria-hidden="true" />
               <span>{bullet}</span>
             </li>
           ))}
         </ul>
 
-        {/* Metrics */}
-        <div className="flex flex-wrap gap-1.5">
-          {project.metrics.map((m) => (
+        {/* Key metrics */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.metrics.map(m => (
             <span
               key={m}
-              className="text-xs font-semibold text-[var(--highlight)] bg-[var(--bg-elevated)] px-2 py-0.5 rounded-full"
+              className="text-[11px] font-bold text-[var(--highlight)] bg-emerald-500/8 border border-emerald-500/20 px-2 py-0.5 rounded-full"
             >
               {m}
             </span>
@@ -81,25 +97,23 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         {/* Tech stack */}
         <div className="flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <Badge key={tech} variant="default">
-              {tech}
-            </Badge>
+          {project.stack.map(tech => (
+            <Badge key={tech} variant="default">{tech}</Badge>
           ))}
         </div>
 
-        {/* Links */}
+        {/* GitHub link */}
         {project.github && (
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`View ${project.title} on GitHub`}
-            className="flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors mt-auto pt-2"
+            aria-label={`View ${project.title} source code on GitHub`}
+            className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-faint)] hover:text-violet-400 transition-colors mt-auto pt-1 group/link"
           >
-            <GithubIcon size={15} />
+            <GithubIcon size={13} />
             View on GitHub
-            <ExternalLink size={12} />
+            <ExternalLink size={10} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
           </a>
         )}
       </div>

@@ -1,106 +1,140 @@
 @import "tailwindcss";
 
-/* Class-based dark mode for manual toggle */
+/* Class-based dark mode */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Design tokens ─────────────────────────────────────── */
+/* ── Design tokens ─────────────────────────────────────────────────────── */
 :root {
-  --bg:          #F8F8FF;
-  --bg-surface:  #FFFFFF;
-  --bg-elevated: #F2F2FB;
-  --border:      #E0E0F0;
-  --border-muted:#CBCBE8;
-  --text:        #0A0A1A;
-  --text-muted:  #5A5A7A;
-  --text-faint:  #8A8AAA;
-  --highlight:   #059669;
+  --bg:           #F5F5FF;
+  --bg-surface:   #FFFFFF;
+  --bg-elevated:  #EEEEF8;
+  --border:       #DDDDF0;
+  --border-muted: #C8C8E8;
+  --text:         #090914;
+  --text-muted:   #4A4A6E;
+  --text-faint:   #8080AA;
+  --highlight:    #059669;
 }
 
 .dark {
-  --bg:          #05050D;
-  --bg-surface:  #0C0C17;
-  --bg-elevated: #111120;
-  --border:      #1C1C30;
-  --border-muted:#25253A;
-  --text:        #F0F0FF;
-  --text-muted:  #8080A8;
-  --text-faint:  #50507A;
-  --highlight:   #10B981;
+  --bg:           #04040C;
+  --bg-surface:   #08081A;
+  --bg-elevated:  #0D0D22;
+  --border:       #16162E;
+  --border-muted: #22223A;
+  --text:         #EEEEFF;
+  --text-muted:   #7878A8;
+  --text-faint:   #44446A;
+  --highlight:    #10B981;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-
-  --color-bg:          var(--bg);
-  --color-bg-surface:  var(--bg-surface);
-  --color-bg-elevated: var(--bg-elevated);
-  --color-border:      var(--border);
-  --color-border-muted:var(--border-muted);
-  --color-tx:          var(--text);
-  --color-tx-muted:    var(--text-muted);
-  --color-tx-faint:    var(--text-faint);
-  --color-highlight:   var(--highlight);
+  --color-bg:           var(--bg);
+  --color-bg-surface:   var(--bg-surface);
+  --color-bg-elevated:  var(--bg-elevated);
+  --color-border:       var(--border);
+  --color-border-muted: var(--border-muted);
+  --color-tx:           var(--text);
+  --color-tx-muted:     var(--text-muted);
+  --color-tx-faint:     var(--text-faint);
+  --color-highlight:    var(--highlight);
 }
 
-/* ── Base ─────────────────────────────────────────────── */
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+/* ── Base ──────────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans, Arial, sans-serif);
+  font-family: var(--font-sans, system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Gradient definitions ──────────────────────────────── */
+/* ── Gradients ─────────────────────────────────────────────────────────── */
 .gradient-primary {
-  background: linear-gradient(135deg, #7C3AED, #4F46E5, #0EA5E9);
+  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #0EA5E9 100%);
 }
-.gradient-text-primary {
-  background: linear-gradient(135deg, #A78BFA, #818CF8, #38BDF8);
+.gradient-primary-hover {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #38BDF8 100%);
+}
+.gradient-text {
+  background: linear-gradient(135deg, #A78BFA 0%, #818CF8 50%, #38BDF8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.gradient-shopzy {
-  background: linear-gradient(135deg, #10B981, #0EA5E9);
-}
-.gradient-seek {
-  background: linear-gradient(135deg, #EC4899, #8B5CF6);
-}
-.gradient-aws {
-  background: linear-gradient(135deg, #F59E0B, #EF4444);
+.gradient-shopzy  { background: linear-gradient(135deg, #10B981, #0EA5E9); }
+.gradient-seek    { background: linear-gradient(135deg, #EC4899, #8B5CF6); }
+.gradient-aws     { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+
+/* ── Hero background ───────────────────────────────────────────────────── */
+.hero-bg {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(124,58,237,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 80% 30%, rgba(14,165,233,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 60% 80%, rgba(79,70,229,0.10) 0%, transparent 55%);
 }
 
-/* Hero ambient glow — CSS-only, respects reduced-motion */
-.hero-glow {
-  background:
-    radial-gradient(ellipse 70% 50% at 30% 40%, rgba(124,58,237,0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 70% 60%, rgba(14,165,233,0.08) 0%, transparent 70%);
+/* dot-grid pattern (light: subtle, dark: darker dots) */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(120,80,255,0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-glow {
-    animation: glow-shift 12s ease-in-out infinite alternate;
+  .hero-bg {
+    animation: orb-drift 18s ease-in-out infinite alternate;
   }
 }
 
-@keyframes glow-shift {
-  0%   { background-position: 30% 40%, 70% 60%; }
-  100% { background-position: 35% 45%, 65% 55%; }
+@keyframes orb-drift {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 2% 3%; }
 }
 
-/* ── Focus styles ─────────────────────────────────────── */
+/* ── Glass card ────────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(8, 8, 26, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(80, 80, 180, 0.18);
+}
+.dark .glass-card {
+  background: rgba(8, 8, 26, 0.6);
+  border-color: rgba(80, 80, 180, 0.18);
+}
+
+/* ── Gradient border on cards ──────────────────────────────────────────── */
+.card-glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(124,58,237,0.35),
+    0 8px 40px rgba(124,58,237,0.12),
+    0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* ── Section divider ───────────────────────────────────────────────────── */
+.section-alt {
+  background-color: var(--bg-surface);
+}
+
+/* ── Focus ─────────────────────────────────────────────────────────────── */
 :focus-visible {
   outline: 2px solid #7C3AED;
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* ── Scrollbar (dark) ──────────────────────────────────────────────────── */
+.dark ::-webkit-scrollbar { width: 6px; height: 6px; }
+.dark ::-webkit-scrollbar-track { background: var(--bg); }
+.dark ::-webkit-scrollbar-thumb { background: var(--border-muted); border-radius: 3px; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #7C3AED; }

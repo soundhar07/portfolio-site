@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="border-t border-[var(--border)] py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-xs text-[var(--text-faint)] text-center sm:text-left">
-          © 2025 Soundhar Krishnamoorthy · Built with Next.js &amp; Tailwind CSS
+          © 2026 Soundhar Krishnamoorthy · Built with Next.js &amp; Tailwind CSS using Claude
         </p>
         <div className="flex items-center gap-3">
           <a
